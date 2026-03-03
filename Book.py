@@ -47,30 +47,27 @@ class Book:
         print(f"ISBN: {self.isbn}")
         print(f"Status: {status}")
 
+class Book:
+    """Blueprint for a book entity defining attributes and methods[cite:21]."""
+    
+    def __init__(self, title, author, isbn):
+        self.title = title
+        self.author = author
+        self.isbn = isbn
+        self.checked_out = False
 
-# --- Simple test/demo ---
-if __name__ == "__main__":
-    # create two book objects
-    book1 = Book("1984", "George Orwell", "0451524934")
-    book2 = Book("To Kill a Mockingbird", "Harper Lee", "0061120081")
+    def check_in_or_out(self):
+        """Toggles status between checked in and checked out[cite: 41]."""
+        self.checked_out = not self.checked_out
+        status = "Checked out" if self.checked_out else "Checked in"
+        print(f"The book {self.title} by {self.author} is now {status}.")
 
-    # display initial info
-    print("--- Initial state ---")
-    book1.display_info()
-    book2.display_info()
+    def display_info(self):
+        """Displays the book information[cite: 31]."""
+        status = "Checked out" if self.checked_out else "Available"
+        print(f"Title: {self.title}")
+        print(f"Author: {self.author}")
+        print(f"ISBN: {self.isbn}")
+        print(f"Status: {'Checked out' if self.checked_out else 'Available'}")        
 
-    # check out and in book1
-    print("\n--- Testing check out/in on book1 ---")
-    book1.check_out()
-    book1.check_out()     # try checking out again
-    book1.display_info()
-    book1.check_in()
-    book1.check_in()      # try checking in again
-
-    # operate on book2
-    print("\n--- Testing book2 operations ---")
-    book2.check_out()
-    book2.display_info()
-    book2.check_in()
-    book2.display_info()
 
